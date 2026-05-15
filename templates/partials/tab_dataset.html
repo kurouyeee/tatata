@@ -1,0 +1,68 @@
+<section id="tab-dataset" class="tab-utama">
+                <div class="data-card p-6 mb-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-5">
+                        <h2 class="text-xl font-extrabold text-slate-800">Dataset CSV</h2>
+                        {% if nama_file %}
+                        <span class="text-sm font-semibold text-slate-500">{{ nama_file }}</span>
+                        {% endif %}
+                    </div>
+                    <form action="/upload" method="post" enctype="multipart/form-data" class="flex flex-col md:flex-row gap-3">
+                        <input type="file" name="file" accept=".csv" required class="flex-1 rounded-lg border border-slate-300 px-4 py-3 text-sm">
+                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-lg font-bold">
+                            <i class="fa-solid fa-upload mr-2"></i> Unggah dan Analisis
+                        </button>
+                    </form>
+                </div>
+
+                {% if info_kartu %}
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="data-card p-6 border-indigo-100">
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <p class="text-sm font-bold uppercase text-slate-500">Jumlah Data Diunggah</p>
+                                <p class="text-4xl font-black text-indigo-700 mt-2">{{ info_kartu.total_data }}</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                                <i class="fa-solid fa-database text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="data-card p-6 border-blue-100">
+                        <p class="text-sm font-bold uppercase text-blue-600">Data Latih</p>
+                        <p class="text-4xl font-black text-blue-700 mt-2">{{ info_kartu.data_latih }}</p>
+                    </div>
+                    <div class="data-card p-6 border-amber-100">
+                        <p class="text-sm font-bold uppercase text-amber-600">Data Uji</p>
+                        <p class="text-4xl font-black text-amber-700 mt-2">{{ info_kartu.data_uji }}</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if data_tabel %}
+                <div class="data-card p-6">
+                    <h3 class="text-lg font-extrabold mb-4">Pratinjau Data</h3>
+                    <div class="table-wrap rounded-lg border border-slate-200">
+                        <table class="min-w-full text-sm">
+                            <thead class="sticky top-0 bg-slate-800 text-white">
+                                <tr>
+                                    {% for k in kolom %}
+                                    <th class="px-4 py-3 text-left font-semibold whitespace-nowrap">{{ k }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                                {% for row in data_tabel %}
+                                <tr class="hover:bg-slate-50">
+                                    {% for k in kolom %}
+                                    <td class="px-4 py-3 align-top min-w-[160px]">{{ row[k] }}</td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% else %}
+                <div class="data-card p-6 text-slate-500">Belum ada dataset yang ditampilkan.</div>
+                {% endif %}
+            </section>

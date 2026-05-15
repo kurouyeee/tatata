@@ -1,0 +1,62 @@
+<section id="tab-visualisasi" class="tab-utama">
+                <div class="data-card p-6 mb-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <h2 class="text-xl font-extrabold text-slate-800">Visualisasi Sentimen</h2>
+                        <form action="/jalankan-visualisasi" method="POST">
+                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-lg font-bold">
+                                <i class="fa-solid fa-chart-pie mr-2"></i> Buat Visualisasi
+                            </button>
+                        </form>
+                    </div>
+                    {% if visualisasi and visualisasi.pesan %}
+                    <p class="mt-4 text-sm font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">{{ visualisasi.pesan }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="data-card p-6 border-emerald-100">
+                        <p class="text-sm font-bold uppercase text-emerald-600">Positif</p>
+                        <p class="text-4xl font-black text-emerald-700">{{ visualisasi.jml_positif | default(0) }}</p>
+                    </div>
+                    <div class="data-card p-6">
+                        <p class="text-sm font-bold uppercase text-slate-500">Netral</p>
+                        <p class="text-4xl font-black text-slate-700">{{ visualisasi.jml_netral | default(0) }}</p>
+                    </div>
+                    <div class="data-card p-6 border-rose-100">
+                        <p class="text-sm font-bold uppercase text-rose-600">Negatif</p>
+                        <p class="text-4xl font-black text-rose-700">{{ visualisasi.jml_negatif | default(0) }}</p>
+                    </div>
+                </div>
+
+                <div class="data-card p-5 mb-6">
+                    <p class="text-sm font-bold uppercase text-slate-500">Acuan Visualisasi</p>
+                    <p class="text-2xl font-black text-slate-900 mt-1">{{ visualisasi.label_sumber | default('label_pakar') }}</p>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    {% if visualisasi and visualisasi.plot_bar %}
+                    <div class="data-card p-6">
+                        <h3 class="text-lg font-extrabold mb-4">Distribusi Sentimen</h3>
+                        <img src="data:image/png;base64,{{ visualisasi.plot_bar }}" alt="Distribusi sentimen" class="w-full">
+                    </div>
+                    {% endif %}
+                    {% if visualisasi and visualisasi.plot_pie %}
+                    <div class="data-card p-6">
+                        <h3 class="text-lg font-extrabold mb-4">Proporsi Sentimen</h3>
+                        <img src="data:image/png;base64,{{ visualisasi.plot_pie }}" alt="Proporsi sentimen" class="w-full">
+                    </div>
+                    {% endif %}
+                    {% if visualisasi and visualisasi.wc_positif %}
+                    <div class="data-card p-6">
+                        <h3 class="text-lg font-extrabold mb-4">Word Cloud Positif</h3>
+                        <img src="data:image/png;base64,{{ visualisasi.wc_positif }}" alt="Word cloud positif" class="w-full">
+                    </div>
+                    {% endif %}
+                    {% if visualisasi and visualisasi.wc_negatif %}
+                    <div class="data-card p-6">
+                        <h3 class="text-lg font-extrabold mb-4">Word Cloud Negatif</h3>
+                        <img src="data:image/png;base64,{{ visualisasi.wc_negatif }}" alt="Word cloud negatif" class="w-full">
+                    </div>
+                    {% endif %}
+                </div>
+            </section>

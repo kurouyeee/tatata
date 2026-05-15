@@ -1,0 +1,38 @@
+<section id="tab-komparasi" class="tab-utama">
+                <div class="data-card p-6 mb-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <h2 class="text-xl font-extrabold text-slate-800">Perbandingan Model</h2>
+                        <form action="/jalankan-komparasi" method="POST">
+                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-lg font-bold">
+                                <i class="fa-solid fa-scale-balanced mr-2"></i> Hitung Komparasi
+                            </button>
+                        </form>
+                    </div>
+                    {% if komparasi and komparasi.pesan %}
+                    <p class="mt-4 text-sm font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">{{ komparasi.pesan }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    <div class="data-card p-6">
+                        <p class="text-sm font-bold uppercase text-slate-500">Naive Bayes</p>
+                        <p class="text-4xl font-black text-blue-700 mt-2">{{ komparasi.akurasi_nb | default(0) }}%</p>
+                    </div>
+                    <div class="data-card p-6">
+                        <p class="text-sm font-bold uppercase text-slate-500">SVM</p>
+                        <p class="text-4xl font-black text-rose-700 mt-2">{{ komparasi.akurasi_svm | default(0) }}%</p>
+                    </div>
+                    <div class="data-card p-6">
+                        <p class="text-sm font-bold uppercase text-slate-500">Sumber Label</p>
+                        <p class="text-2xl font-black text-slate-800 mt-2">{{ komparasi.label_sumber | default('-') }}</p>
+                    </div>
+                </div>
+
+                {% if komparasi and komparasi.grafik %}
+                <div class="data-card p-6">
+                    <img src="data:image/png;base64,{{ komparasi.grafik }}" alt="Grafik komparasi model" class="w-full max-w-3xl mx-auto">
+                </div>
+                {% else %}
+                <div class="data-card p-6 text-slate-500">Belum ada grafik komparasi.</div>
+                {% endif %}
+            </section>

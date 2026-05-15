@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Analisis Sentimen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800" data-status-tab="{{ status_tab | default('dashboard') }}">
+    {% set komparasi = komparasi | default({}) %}
+    {% set visualisasi = visualisasi | default({}) %}
+    {% set kesimpulan = kesimpulan | default({}) %}
+    {% set info_kartu = info_kartu | default({}) %}
+    {% set prediksi = prediksi | default(none) %}
+    {% set active_model_key = active_model_key | default('nb') %}
+    {% set active_model = active_model | default('Naive Bayes', true) %}
+    {% set active_prediction_column = active_prediction_column | default('label_prediksi_nb') %}
+    {% set active_accuracy = active_accuracy | default(komparasi.akurasi_nb | default(0), true) %}
+    {% set active_model_color = active_model_color | default('blue') %}
+
+    {% include "partials/sidebar.html" %}
+
+    <main class="ml-64 min-h-screen">
+        <div class="max-w-7xl mx-auto px-8 py-8">
+            {% include "partials/header.html" %}
+            {% include "partials/messages.html" %}
+
+            {% include "partials/tab_dashboard.html" %}
+            {% include "partials/tab_dataset.html" %}
+            {% include "partials/tab_preprocessing.html" %}
+            {% include "partials/tab_label.html" %}
+            {% include "partials/tab_split.html" %}
+            {% include "partials/tab_klasifikasi.html" %}
+            {% include "partials/tab_komparasi.html" %}
+            {% include "partials/tab_visualisasi.html" %}
+            {% include "partials/tab_kesimpulan.html" %}
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', path='js/app.js') }}"></script>
+</body>
+</html>

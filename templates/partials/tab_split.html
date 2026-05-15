@@ -1,0 +1,73 @@
+<section id="tab-split" class="tab-utama">
+                {% set rasio_latih_aktif = split_config.rasio_latih | default(info_kartu.rasio_latih | default(80)) %}
+                {% set rasio_uji_aktif = split_config.rasio_uji | default(info_kartu.rasio_uji | default(20)) %}
+                {% set split_latih = komparasi.data_latih | default(info_kartu.data_latih | default(0)) %}
+                {% set split_uji = komparasi.data_uji | default(info_kartu.data_uji | default(0)) %}
+                {% set split_total = komparasi.total_data | default(info_kartu.total_data | default(0)) %}
+                {% if pesan_rasio %}
+                <div class="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 px-5 py-4 text-emerald-700">
+                    <p class="font-bold">{{ pesan_rasio }}</p>
+                </div>
+                {% endif %}
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="data-card p-6">
+                        <p class="text-sm font-bold uppercase text-slate-500">Total Data</p>
+                        <p class="text-4xl font-black text-indigo-700 mt-2">{{ split_total }}</p>
+                    </div>
+                    <div class="data-card p-6 border-blue-100">
+                        <p class="text-sm font-bold uppercase text-blue-600">Data Latih</p>
+                        <p class="text-4xl font-black text-blue-700 mt-2">{{ split_latih }}</p>
+                    </div>
+                    <div class="data-card p-6 border-amber-100">
+                        <p class="text-sm font-bold uppercase text-amber-600">Data Uji</p>
+                        <p class="text-4xl font-black text-amber-700 mt-2">{{ split_uji }}</p>
+                    </div>
+                </div>
+
+                <div class="data-card p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-6">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-slate-800">Konfigurasi Pembagian Data</h2>
+                            <p class="text-sm text-slate-500 mt-1">Atur persentase data latih. Data uji akan dihitung otomatis.</p>
+                        </div>
+                        <form action="/atur-rasio" method="POST" class="w-full lg:w-[360px] rounded-lg border border-slate-200 bg-slate-50 p-4">
+                            <label for="rasioLatih" class="block text-sm font-bold text-slate-700 mb-2">Data Latih (%)</label>
+                            <div class="flex items-center gap-3">
+                                <input id="rasioLatih" name="rasio_latih" type="number" min="50" max="90" step="5" value="{{ rasio_latih_aktif }}" oninput="updateRasioPreview()" class="w-full rounded-lg border border-slate-300 px-4 py-3 font-bold text-slate-800 focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500 outline-none">
+                                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-lg font-bold">
+                                    Simpan
+                                </button>
+                            </div>
+                            <div class="mt-3 grid grid-cols-2 gap-3 text-sm">
+                                <div class="rounded-lg bg-white border border-slate-200 p-3">
+                                    <p class="font-bold text-blue-600">Latih</p>
+                                    <p><span id="previewLatih">{{ rasio_latih_aktif }}</span>%</p>
+                                </div>
+                                <div class="rounded-lg bg-white border border-slate-200 p-3">
+                                    <p class="font-bold text-amber-600">Uji</p>
+                                    <p><span id="previewUji">{{ rasio_uji_aktif }}</span>%</p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="rounded-lg bg-slate-100 p-4">
+                            <p class="text-xs font-bold uppercase text-slate-500">Rasio</p>
+                            <p class="text-2xl font-black">{{ rasio_latih_aktif }}:{{ rasio_uji_aktif }}</p>
+                        </div>
+                        <div class="rounded-lg bg-slate-100 p-4">
+                            <p class="text-xs font-bold uppercase text-slate-500">Random State</p>
+                            <p class="text-2xl font-black">42</p>
+                        </div>
+                        <div class="rounded-lg bg-slate-100 p-4">
+                            <p class="text-xs font-bold uppercase text-slate-500">Stratify</p>
+                            <p class="text-2xl font-black">Aktif</p>
+                        </div>
+                        <div class="rounded-lg bg-slate-100 p-4">
+                            <p class="text-xs font-bold uppercase text-slate-500">Fitur</p>
+                            <p class="text-2xl font-black">TF-IDF</p>
+                        </div>
+                    </div>
+                </div>
+            </section>

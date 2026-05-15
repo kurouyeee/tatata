@@ -1,0 +1,18 @@
+{% if pesan_error %}
+            <div class="mb-6 rounded-lg border border-rose-200 bg-rose-50 px-5 py-4 text-rose-700">
+                <p class="font-bold">Terjadi Kesalahan</p>
+                <p class="text-sm mt-1">{{ pesan_error }}</p>
+            </div>
+            {% endif %}
+
+            {% if pesan_scraping %}
+            <div class="mb-6 rounded-lg border px-5 py-4 {% if 'Sukses' in pesan_scraping %}bg-emerald-50 border-emerald-200 text-emerald-700{% else %}bg-rose-50 border-rose-200 text-rose-700{% endif %}">
+                <p class="font-bold">{{ pesan_scraping }}</p>
+            </div>
+            {% endif %}
+
+            {% if status_analisis | default('') == 'selesai' %}
+            <div class="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 px-5 py-4 text-emerald-700">
+                <p class="font-bold">Analisis selesai untuk {{ nama_file | default('data aktif') }}.</p>
+            </div>
+            {% endif %}

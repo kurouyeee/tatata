@@ -1,0 +1,54 @@
+<section id="tab-preprocessing" class="tab-utama">
+                <div class="data-card p-6 mb-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <h2 class="text-xl font-extrabold text-slate-800">Preprocessing Data Teks</h2>
+                        <form action="/jalankan-preprocessing" method="POST">
+                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-lg font-bold">
+                                <i class="fa-solid fa-play mr-2"></i> Jalankan Preprocessing
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                {% if data_preprocessing %}
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="data-card p-5">
+                        <p class="text-sm font-bold text-slate-500 uppercase">Total Diproses</p>
+                        <p class="text-4xl font-black text-indigo-700 mt-2">{{ jumlah_data_prep }}</p>
+                    </div>
+                </div>
+                <div class="data-card p-6">
+                    <h3 class="text-lg font-extrabold mb-4">Hasil Preprocessing</h3>
+                    <div class="table-wrap rounded-lg border border-slate-200">
+                        <table class="min-w-full text-sm">
+                            <thead class="sticky top-0 bg-slate-100 text-slate-700">
+                                <tr>
+                                    <th class="px-4 py-3 text-left">No</th>
+                                    <th class="px-4 py-3 text-left">Username</th>
+                                    <th class="px-4 py-3 text-left min-w-[260px]">Full Text</th>
+                                    <th class="px-4 py-3 text-left min-w-[220px]">Text Clean</th>
+                                    <th class="px-4 py-3 text-left min-w-[220px]">Text Normal</th>
+                                    <th class="px-4 py-3 text-left min-w-[220px]">Text Stopword</th>
+                                    <th class="px-4 py-3 text-left min-w-[220px]">Text Stemmed</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                {% for row in data_preprocessing %}
+                                <tr class="hover:bg-slate-50">
+                                    <td class="px-4 py-3">{{ loop.index }}</td>
+                                    <td class="px-4 py-3 font-semibold">{{ row.username | default('-') }}</td>
+                                    <td class="px-4 py-3">{{ row.full_text | default('-') }}</td>
+                                    <td class="px-4 py-3">{{ row.text_clean | default('-') }}</td>
+                                    <td class="px-4 py-3">{{ row.text_normal | default('-') }}</td>
+                                    <td class="px-4 py-3">{{ row.text_stopword | default('-') }}</td>
+                                    <td class="px-4 py-3 text-indigo-700 font-medium">{{ row.text_stemmed | default('-') }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% else %}
+                <div class="data-card p-6 text-slate-500">Belum ada hasil preprocessing.</div>
+                {% endif %}
+            </section>

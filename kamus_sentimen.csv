@@ -1,0 +1,118 @@
+teks,label,jenis,bobot
+damkar,positif,kata,1
+bagus,positif,kata,1
+baik,positif,kata,1
+cepat,positif,kata,1
+tanggap,positif,kata,1
+cekatan,positif,kata,1
+segera,positif,kata,1
+handal,positif,kata,1
+rekomendasi,positif,kata,1
+padamkan,positif,kata,1
+stabil,positif,kata,1
+ramah,positif,kata,1
+sukses,positif,kata,1
+bersama,positif,kata,1
+selamat,positif,kata,1
+mantap,positif,kata,1
+mulia,positif,kata,1
+berjasa,positif,kata,1
+berguna,positif,kata,1
+untung,positif,kata,1
+tolong,positif,kata,1
+solusi,positif,kata,1
+terimakasih,positif,kata,1
+bantu,positif,kata,1
+cinta,positif,kata,1
+salut,positif,kata,1
+sigap,positif,kata,1
+beruntung,positif,kata,1
+menjaga,positif,kata,1
+melayani,positif,kata,1
+membantu,positif,kata,1
+berhasil,positif,kata,1
+pertolongan,positif,kata,1
+terbaik,positif,kata,1
+keren,positif,kata,1
+jaya,positif,kata,1
+padam,positif,kata,1
+ikhlas,positif,kata,1
+mantap,positif,kata,1
+dievakuasi,positif,kata,1
+evakuasi,positif,kata,1
+berani,positif,kata,1
+ganteng,positif,kata,1
+edukasi,positif,kata,1
+pantas,positif,kata,1
+sehat,positif,kata,1
+lumayan,positif,kata,1
+percaya,positif,kata,1
+puji,positif,kata,1
+tenang,positif,kata,1
+heroik,positif,kata,1
+manis,positif,kata,1
+terdepan,positif,kata,1
+gratis,positif,kata,1
+murah,positif,kata,1
+,,,
+lama,negatif,kata,1
+lambat,negatif,kata,1
+kecewa,negatif,kata,1
+telat,negatif,kata,1
+hancur,negatif,kata,1
+terganggu,negatif,kata,1
+ganggu,negatif,kata,1
+kesal,negatif,kata,1
+korban,negatif,kata,1
+macet,negatif,kata,1
+terbakar,negatif,kata,1
+terlambat,negatif,kata,1
+gagal,negatif,kata,1
+bohong,negatif,kata,1
+parah,negatif,kata,1
+sulit,negatif,kata,1
+halang,negatif,kata,1
+payah,negatif,kata,1
+lemah,negatif,kata,1
+mahal,negatif,kata,1
+takut,negatif,kata,1
+susah,negatif,kata,1
+lelet,negatif,kata,1
+kurang,negatif,kata,1
+rugi,negatif,kata,1
+panik,negatif,kata,1
+mengerikan,negatif,kata,1
+jauh,negatif,kata,1
+buruk,negatif,kata,1
+cape,negatif,kata,1
+letih,negatif,kata,1
+meninggal,negatif,kata,1
+,,,
+respon cepat,positif,frasa,1
+panggil damkam,positif,frasa,1
+telfon damkar,positif,frasa,1
+pertolongan cepat,positif,frasa,1
+berhasil evakuasi,positif,frasa,1
+selamatkan korban,positif,frasa,1
+cepat tanggap,positif,frasa,1
+bersama masyarakat,positif,frasa,1
+peduli sesama,positif,frasa,1
+peduli rakyat,positif,frasa,1
+lapor damkar,positif,frasa,1
+cita cita,positif,frasa,1
+kerahkan mobil,positif,frasa,1
+kerahkan pasukan,positif,frasa,1
+serba bisa,positif,frasa,1
+,,,
+lama banget,negatif,frasa,1
+lambat banget,negatif,frasa,1
+belum datang,negatif,frasa,1
+kemana aja,negatif,frasa,1
+tidak datang,negatif,frasa,1
+susah dihubungi,negatif,frasa,1
+tidak tanggap,negatif,frasa,1
+ga ramah,negatif,frasa,1
+ga sopan,negatif,frasa,1
+ga sanggup,negatif,frasa,1
+tidak kuat,negatif,frasa,1
+,,,1

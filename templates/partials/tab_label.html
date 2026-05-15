@@ -1,0 +1,112 @@
+<section id="tab-label" class="tab-utama">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <div class="data-card p-6">
+                        <h2 class="text-xl font-extrabold text-slate-800 mb-5">Upload Label Pakar</h2>
+                        <form action="/upload-label-pakar" method="post" enctype="multipart/form-data" class="space-y-3">
+                            <input type="file" name="file" accept=".csv" required class="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm">
+                            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-lg font-bold">
+                                <i class="fa-solid fa-upload mr-2"></i> Unggah Label Pakar
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="data-card p-6">
+                        <h2 class="text-xl font-extrabold text-slate-800 mb-5">Aksi Labeling</h2>
+                        <div class="grid grid-cols-1 gap-3">
+                            <form action="/label-otomatis" method="POST">
+                                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-lg font-bold">
+                                    <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Label Otomatis
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                {% if stats_label %}
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <div class="data-card p-6">
+                        <h3 class="text-lg font-extrabold mb-4">Statistik Label Pakar</h3>
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="rounded-lg bg-emerald-50 p-4">
+                                <p class="text-xs font-bold text-emerald-600 uppercase">Positif</p>
+                                <p class="text-3xl font-black text-emerald-700">{{ stats_label.pakar_pos }}</p>
+                            </div>
+                            <div class="rounded-lg bg-slate-100 p-4">
+                                <p class="text-xs font-bold text-slate-500 uppercase">Netral</p>
+                                <p class="text-3xl font-black text-slate-700">{{ stats_label.pakar_net }}</p>
+                            </div>
+                            <div class="rounded-lg bg-rose-50 p-4">
+                                <p class="text-xs font-bold text-rose-600 uppercase">Negatif</p>
+                                <p class="text-3xl font-black text-rose-700">{{ stats_label.pakar_neg }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="data-card p-6">
+                        <h3 class="text-lg font-extrabold mb-4">Statistik Label Otomatis</h3>
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="rounded-lg bg-emerald-50 p-4">
+                                <p class="text-xs font-bold text-emerald-600 uppercase">Positif</p>
+                                <p class="text-3xl font-black text-emerald-700">{{ stats_label.auto_pos }}</p>
+                            </div>
+                            <div class="rounded-lg bg-slate-100 p-4">
+                                <p class="text-xs font-bold text-slate-500 uppercase">Netral</p>
+                                <p class="text-3xl font-black text-slate-700">{{ stats_label.auto_net }}</p>
+                            </div>
+                            <div class="rounded-lg bg-rose-50 p-4">
+                                <p class="text-xs font-bold text-rose-600 uppercase">Negatif</p>
+                                <p class="text-3xl font-black text-rose-700">{{ stats_label.auto_neg }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if data_label %}
+                <div class="data-card p-6">
+                    <h3 class="text-lg font-extrabold mb-4">Daftar Data dan Label</h3>
+                    <div class="table-wrap rounded-lg border border-slate-200">
+                        <table class="min-w-full text-sm">
+                            <thead class="sticky top-0 bg-slate-800 text-white">
+                                <tr>
+                                    <th class="px-4 py-3 text-left">No</th>
+                                    <th class="px-4 py-3 text-left min-w-[320px]">Text Clean</th>
+                                    <th class="px-4 py-3 text-center">Label Pakar</th>
+                                    <th class="px-4 py-3 text-center">Label Otomatis</th>
+                                    <th class="px-4 py-3 text-center">Edit</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                                {% for row in data_label %}
+                                <tr class="hover:bg-slate-50">
+                                    <td class="px-4 py-3 font-semibold text-slate-500">{{ loop.index }}</td>
+                                    <td class="px-4 py-3">{{ row.text_clean | default(row.full_text | default('-')) }}</td>
+                                    <td class="px-4 py-3 text-center">
+                                        <span class="inline-flex min-w-[84px] justify-center rounded-lg px-3 py-1 text-xs font-black {% if row.label_pakar == 'positif' %}bg-emerald-100 text-emerald-700{% elif row.label_pakar == 'negatif' %}bg-rose-100 text-rose-700{% else %}bg-slate-100 text-slate-700{% endif %}">
+                                            {{ row.label_pakar | default('netral') | upper }}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3 text-center font-bold">{{ row.label_otomatis | default('-') | upper }}</td>
+                                    <td class="px-4 py-3">
+                                        <form action="/update-label" method="POST" class="flex items-center justify-center gap-2">
+                                            <input type="hidden" name="index" value="{{ loop.index0 }}">
+                                            <select name="label_baru" class="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold">
+                                                <option value="positif" {% if row.label_pakar == 'positif' %}selected{% endif %}>Positif</option>
+                                                <option value="netral" {% if row.label_pakar == 'netral' %}selected{% endif %}>Netral</option>
+                                                <option value="negatif" {% if row.label_pakar == 'negatif' %}selected{% endif %}>Negatif</option>
+                                            </select>
+                                            <button type="submit" class="rounded-lg bg-indigo-600 text-white px-3 py-2">
+                                                <i class="fa-solid fa-check"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% else %}
+                <div class="data-card p-6 text-slate-500">Belum ada data label.</div>
+                {% endif %}
+            </section>

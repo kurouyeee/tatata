@@ -1,0 +1,75 @@
+<section id="tab-dashboard" class="tab-utama active">
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-6">
+                    <div class="xl:col-span-2 data-card p-6">
+                        <h2 class="text-xl font-extrabold text-slate-800 mb-5">Tarik Data X (Twitter)</h2>
+                        <form action="/scraping" method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-600 mb-2">Kata Kunci</label>
+                                <input type="text" name="kata_kunci" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-600 mb-2">Jumlah Data</label>
+                                <input type="number" name="jumlah_data" min="1" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-600 mb-2">Auth Token</label>
+                                <input type="password" name="auth_token" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500 outline-none">
+                            </div>
+                            <div class="md:col-span-3">
+                                <button type="submit" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-lg font-bold">
+                                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                                    Mulai Scraping
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="data-card p-6">
+                        <h2 class="text-xl font-extrabold text-slate-800 mb-5">Data Aktif</h2>
+                        {% if info_kartu %}
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-semibold text-slate-500">Total Data</span>
+                                <span class="text-2xl font-black text-indigo-700">{{ info_kartu.total_data }}</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-blue-50 rounded-lg p-4">
+                                    <p class="text-xs font-bold uppercase text-blue-600">Latih</p>
+                                    <p class="text-2xl font-black text-blue-700">{{ info_kartu.data_latih }}</p>
+                                </div>
+                                <div class="bg-amber-50 rounded-lg p-4">
+                                    <p class="text-xs font-bold uppercase text-amber-600">Uji</p>
+                                    <p class="text-2xl font-black text-amber-700">{{ info_kartu.data_uji }}</p>
+                                </div>
+                            </div>
+                            <form action="/analisis-otomatis" method="POST">
+                                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-lg font-bold">
+                                    <i class="fa-solid fa-play mr-2"></i> Analisis Data Aktif
+                                </button>
+                            </form>
+                        </div>
+                        {% else %}
+                        <p class="text-slate-500 text-sm">Belum ada data aktif. Unggah CSV atau lakukan scraping terlebih dahulu.</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <button type="button" onclick="bukaMenuUtama('tab-dataset','btn-dataset')" class="data-card p-5 text-left hover:border-indigo-300 transition-all">
+                        <p class="text-sm font-bold text-slate-500 uppercase">Dataset</p>
+                        <p class="text-2xl font-black text-slate-900 mt-2">{{ info_kartu.total_data | default(0) }}</p>
+                    </button>
+                    <button type="button" onclick="bukaMenuUtama('tab-komparasi','btn-komparasi')" class="data-card p-5 text-left hover:border-indigo-300 transition-all">
+                        <p class="text-sm font-bold text-slate-500 uppercase">Naive Bayes</p>
+                        <p class="text-2xl font-black text-blue-700 mt-2">{{ komparasi.akurasi_nb | default(0) }}%</p>
+                    </button>
+                    <button type="button" onclick="bukaMenuUtama('tab-komparasi','btn-komparasi')" class="data-card p-5 text-left hover:border-indigo-300 transition-all">
+                        <p class="text-sm font-bold text-slate-500 uppercase">SVM</p>
+                        <p class="text-2xl font-black text-rose-700 mt-2">{{ komparasi.akurasi_svm | default(0) }}%</p>
+                    </button>
+                    <button type="button" onclick="bukaMenuUtama('tab-kesimpulan','btn-kesimpulan')" class="data-card p-5 text-left hover:border-indigo-300 transition-all">
+                        <p class="text-sm font-bold text-slate-500 uppercase">Dominan</p>
+                        <p class="text-2xl font-black text-indigo-700 mt-2">{{ kesimpulan.dominan | default('-') | upper }}</p>
+                    </button>
+                </div>
+            </section>
